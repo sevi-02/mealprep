@@ -41,8 +41,28 @@ button{font:inherit;color:inherit;cursor:pointer}
 #tabs button{flex:1;background:none;border:0;padding:6px 0;font-size:11px;color:var(--mut);border-radius:20px}
 #tabs button.on{color:var(--ac);font-weight:700;background:var(--bg)}
 #tabs span{display:block;font-size:20px}
-.ov{position:fixed;inset:0;background:#0007;display:flex;align-items:flex-end;justify-content:center}
-.sh{background:var(--bg);width:100%;max-width:560px;max-height:86%;overflow:auto;border-radius:26px 26px 0 0;padding:18px;box-sizing:border-box}
+.ov{
+    position:fixed;
+    inset:0;
+    background:#0007;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:16px;
+    box-sizing:border-box;
+    z-index:1000;
+}
+
+.sh{
+    background:var(--bg);
+    width:100%;
+    max-width:560px;
+    max-height:calc(100dvh - 32px);
+    overflow-y:auto;
+    border-radius:26px;
+    padding:18px;
+    box-sizing:border-box;
+}
 label.it{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--bd)}
 label.it input{width:22px;height:22px;accent-color:var(--ac)}
 .done{text-decoration:line-through;opacity:.45}
@@ -88,10 +108,12 @@ const R=[
 ];
 
 const P={1:24,2:42,3:22,4:22,5:24,6:38,7:24,8:36,9:26,10:44,11:12};R.forEach(r=>r.p=r.p||P[r.id]);
-const T={el:{plan:"Πλάνο",fri:"Ψυγείο",gro:"Αγορές",prep:"Prep",me:"Προφίλ",swap:"Άλλαξε",newp:"Νέο πλάνο",ppl:"Άτομα",diet:"Τι προτιμάς να τρως;",d0:"Όλα",d1:"Χορτοφαγικά",d2:"Vegan",alg:"Αποφυγή",g:"Γλουτένη",dd:"Γαλακτοκομικά",ml:"Γεύματα ανά ημέρα",lang:"Γλώσσα",min:"λεπτά",ing:"Υλικά",st:"Βήματα",por:"μερίδες",fr:"Ψυγείο",days:"ημέρες",none:"Καμία συνταγή δεν ταιριάζει. Χαλάρωσε τα φίλτρα.",close:"Κλείσιμο",lunch:"Μεσημέρι",dinner:"Βράδυ",reset:"Καθαρισμός",tip:"Μαγείρεψε πρώτα ό,τι κρατά περισσότερο και άφησε για το τέλος ό,τι θέλει φρεσκάδα.",ag:{produce:"Φρούτα και λαχανικά",meat:"Κρέας και ψάρι",dairy:"Γαλακτοκομικά και αυγά",pantry:"Ντουλάπι"},dn:["Δευτέρα","Τρίτη","Τετάρτη","Πέμπτη","Παρασκευή","Σάββατο","Κυριακή"],pc:"τμχ",hello:"Ας φτιάξουμε το πλάνο σου",goal:"Ποιος είναι ο στόχος σου;",gl:"Λιγότερες θερμίδες",gk:"Ισορροπία",gp:"Περισσότερη πρωτεΐνη",gld:"Ελαφρύτερα γεύματα",gkd:"Να διατηρήσω το βάρος μου",gpd:"Γεύματα με υψηλή πρωτεΐνη",body:"Λίγα στοιχεία για σένα",male:"Άνδρας",female:"Γυναίκα",age:"Ηλικία",kg:"Κιλά",cm:"Ύψος (cm)",fq:"Τι έχεις τώρα στο ψυγείο;",fh:"Διάλεξε ό,τι έχεις. Θα το χρησιμοποιήσουμε πρώτο.",next:"Συνέχεια",back:"Πίσω",fin:"Δημιούργησε πλάνο",tgt:"Ημερήσιος στόχος",pr:"πρωτεΐνη",have:"Το έχεις ήδη",fromf:"από το ψυγείο",ref:"Ανανέωση πλάνου",save:"Αποθήκευση και νέο πλάνο",sel:"επιλεγμένα",tone:"Πλάνο προσαρμοσμένο στις μερίδες σου",cust:"Δικά σου υλικά",addph:"Πρόσθεσε υλικό…",lk:"Αγαπημένα υλικά",av:"Δεν τρώω",clr:"Καθαρισμός ψυγείου",brk:"Πρωινό",pers:"Άτομο",who:"Ποιοι τρώτε;",swt:"Τι σου αρέσει;",swh:"Κάνε swipe δεξιά ♥ σε φαγητά που θα έτρωγες και αριστερά ✕ σε όσα δεν θέλεις. Θα προτείνω ανάλογα.",swgo:"Ξεκίνα swipe",rated:"βαθμολογημένα",left:"ακόμα",alld:"Τα έχεις δει όλα!",rs:"Ξεκίνα από την αρχή",done:"Έτοιμο",shop:"Πού ψωνίζεις και πόσο;",store:"Σούπερ μάρκετ",budw:"Εβδομαδιαίο budget (€)",est:"Οι τιμές είναι κατά προσέγγιση: για κοτόπουλο, μοσχάρι, χοιρινό και ελαιόλαδο βασίζονται σε πρόσφατα δημοσιεύματα, τα υπόλοιπα είναι δικές μου εκτιμήσεις. Για ακριβείς τιμές ανά αλυσίδα δες το PosoKanei.",pk:"Σύγκριση τιμών στο PosoKanei",week:"την εβδομάδα",bud:"Budget",addp:"Προσθήκη ατόμου",del:"Διαγραφή προφίλ",sure:"Να διαγραφούν όλα;",surep:"Θα χαθούν προφίλ, προτιμήσεις, ψυγείο και πλάνο, και θα ξεκινήσεις από την αρχή.",yes:"Ναι, διαγραφή",no:"Άκυρο"},
-en:{plan:"Plan",fri:"Fridge",gro:"Groceries",prep:"Prep",me:"Profile",swap:"Swap",newp:"New plan",ppl:"People",diet:"What do you prefer to eat?",d0:"Anything",d1:"Vegetarian",d2:"Vegan",alg:"Avoid",g:"Gluten",dd:"Dairy",ml:"Meals per day",lang:"Language",min:"min",ing:"Ingredients",st:"Steps",por:"portions",fr:"Fridge",days:"days",none:"No recipe matches. Loosen the filters.",close:"Close",lunch:"Lunch",dinner:"Dinner",reset:"Clear",tip:"Cook what lasts longest first and leave the most perishable for last.",ag:{produce:"Produce",meat:"Meat and fish",dairy:"Dairy and eggs",pantry:"Pantry"},dn:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],pc:"pcs",hello:"Let’s build your plan",goal:"What is your goal?",gl:"Fewer calories",gk:"Balance",gp:"More protein",gld:"Lighter meals",gkd:"Maintain my weight",gpd:"High-protein meals",body:"A few details about you",male:"Male",female:"Female",age:"Age",kg:"Weight (kg)",cm:"Height (cm)",fq:"What is in your fridge right now?",fh:"Pick what you have. We will use it first.",next:"Continue",back:"Back",fin:"Create my plan",tgt:"Daily target",pr:"protein",have:"You already have",fromf:"from your fridge",ref:"Refresh plan",save:"Save and new plan",sel:"selected",tone:"Plan sized to your portions",cust:"Your own items",addph:"Add an item…",lk:"Favorite ingredients",av:"I don’t eat",clr:"Clear fridge",brk:"Breakfast",pers:"Person",who:"Who is eating?",swt:"What do you like?",swh:"Swipe right ♥ on meals you would eat and left ✕ on those you would not. I will suggest accordingly.",swgo:"Start swiping",rated:"rated",left:"left",alld:"You have seen them all!",rs:"Start over",done:"Done",shop:"Where do you shop, and how much?",store:"Supermarket",budw:"Weekly budget (€)",est:"Prices are approximate: chicken, beef, pork and olive oil follow recent press reports, the rest are my own estimates. For exact prices per chain, check PosoKanei.",pk:"Compare prices on PosoKanei",week:"per week",bud:"Budget",addp:"Add a person",del:"Delete profile",sure:"Delete everything?",surep:"Your profile, preferences, fridge and plan will be lost and you will start from scratch.",yes:"Yes, delete",no:"Cancel"}};
-let S={lang:"el",diet:0,meals:2,g:false,d:false,pp:[{n:"",sex:"m",age:30,w:70,h:170,goal:"keep"}],sw:{},stores:[],sd:"",pk:{},bud:0,fr:{},cf:[],lk:{},av:{},qd:{},plan:[],ck:{},step:0,done:false},tab="plan",open=null,dk=[],di=0,cdel=false;
-const DEF=JSON.stringify(S);try{Object.assign(S,JSON.parse(localStorage.getItem("mp2")||"{}"))}catch(e){}
+const T={el:{calendar:"Ημερολόγιο",plan:"Πλάνο",fri:"Ψυγείο",gro:"Αγορές",prep:"Prep",me:"Προφίλ",swap:"Άλλαξε",newp:"Νέο πλάνο",ppl:"Άτομα",diet:"Τι προτιμάς να τρως;",d0:"Όλα",d1:"Χορτοφαγικά",d2:"Vegan",alg:"Αποφυγή",g:"Γλουτένη",dd:"Γαλακτοκομικά",ml:"Γεύματα ανά ημέρα",lang:"Γλώσσα",min:"λεπτά",ing:"Υλικά",st:"Βήματα",por:"μερίδες",fr:"Ψυγείο",days:"ημέρες",none:"Καμία συνταγή δεν ταιριάζει. Χαλάρωσε τα φίλτρα.",close:"Κλείσιμο",lunch:"Μεσημέρι",dinner:"Βράδυ",reset:"Καθαρισμός",tip:"Μαγείρεψε πρώτα ό,τι κρατά περισσότερο και άφησε για το τέλος ό,τι θέλει φρεσκάδα.",ag:{produce:"Φρούτα και λαχανικά",meat:"Κρέας και ψάρι",dairy:"Γαλακτοκομικά και αυγά",pantry:"Ντουλάπι"},dn:["Δευτέρα","Τρίτη","Τετάρτη","Πέμπτη","Παρασκευή","Σάββατο","Κυριακή"],pc:"τμχ",hello:"Ας φτιάξουμε το πλάνο σου",goal:"Ποιος είναι ο στόχος σου;",gl:"Λιγότερες θερμίδες",gk:"Ισορροπία",gp:"Περισσότερη πρωτεΐνη",gld:"Ελαφρύτερα γεύματα",gkd:"Να διατηρήσω το βάρος μου",gpd:"Γεύματα με υψηλή πρωτεΐνη",body:"Λίγα στοιχεία για σένα",male:"Άνδρας",female:"Γυναίκα",age:"Ηλικία",kg:"Κιλά",cm:"Ύψος (cm)",fq:"Τι έχεις τώρα στο ψυγείο;",fh:"Διάλεξε ό,τι έχεις. Θα το χρησιμοποιήσουμε πρώτο.",next:"Συνέχεια",back:"Πίσω",fin:"Δημιούργησε πλάνο",tgt:"Ημερήσιος στόχος",pr:"πρωτεΐνη",have:"Το έχεις ήδη",fromf:"από το ψυγείο",ref:"Ανανέωση πλάνου",save:"Αποθήκευση και νέο πλάνο",sel:"επιλεγμένα",tone:"Πλάνο προσαρμοσμένο στις μερίδες σου",cust:"Δικά σου υλικά",addph:"Πρόσθεσε υλικό…",lk:"Αγαπημένα υλικά",av:"Δεν τρώω",clr:"Καθαρισμός ψυγείου",brk:"Πρωινό",pers:"Άτομο",who:"Ποιοι τρώτε;",swt:"Τι σου αρέσει;",swh:"Κάνε swipe δεξιά ♥ σε φαγητά που θα έτρωγες και αριστερά ✕ σε όσα δεν θέλεις. Θα προτείνω ανάλογα.",swgo:"Ξεκίνα swipe",rated:"βαθμολογημένα",left:"ακόμα",alld:"Τα έχεις δει όλα!",rs:"Ξεκίνα από την αρχή",done:"Έτοιμο",shop:"Πού ψωνίζεις και πόσο;",store:"Σούπερ μάρκετ",budw:"Εβδομαδιαίο budget (€)",est:"Οι τιμές είναι κατά προσέγγιση: για κοτόπουλο, μοσχάρι, χοιρινό και ελαιόλαδο βασίζονται σε πρόσφατα δημοσιεύματα, τα υπόλοιπα είναι δικές μου εκτιμήσεις. Για ακριβείς τιμές ανά αλυσίδα δες το PosoKanei.",pk:"Σύγκριση τιμών στο PosoKanei",week:"την εβδομάδα",bud:"Budget",addp:"Προσθήκη ατόμου",del:"Διαγραφή προφίλ",sure:"Να διαγραφούν όλα;",surep:"Θα χαθούν προφίλ, προτιμήσεις, ψυγείο και πλάνο, και θα ξεκινήσεις από την αρχή.",yes:"Ναι, διαγραφή",no:"Άκυρο"},
+en:{calendar:"Calendar",plan:"Plan",fri:"Fridge",gro:"Groceries",prep:"Prep",me:"Profile",swap:"Swap",newp:"New plan",ppl:"People",diet:"What do you prefer to eat?",d0:"Anything",d1:"Vegetarian",d2:"Vegan",alg:"Avoid",g:"Gluten",dd:"Dairy",ml:"Meals per day",lang:"Language",min:"min",ing:"Ingredients",st:"Steps",por:"portions",fr:"Fridge",days:"days",none:"No recipe matches. Loosen the filters.",close:"Close",lunch:"Lunch",dinner:"Dinner",reset:"Clear",tip:"Cook what lasts longest first and leave the most perishable for last.",ag:{produce:"Produce",meat:"Meat and fish",dairy:"Dairy and eggs",pantry:"Pantry"},dn:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],pc:"pcs",hello:"Let’s build your plan",goal:"What is your goal?",gl:"Fewer calories",gk:"Balance",gp:"More protein",gld:"Lighter meals",gkd:"Maintain my weight",gpd:"High-protein meals",body:"A few details about you",male:"Male",female:"Female",age:"Age",kg:"Weight (kg)",cm:"Height (cm)",fq:"What is in your fridge right now?",fh:"Pick what you have. We will use it first.",next:"Continue",back:"Back",fin:"Create my plan",tgt:"Daily target",pr:"protein",have:"You already have",fromf:"from your fridge",ref:"Refresh plan",save:"Save and new plan",sel:"selected",tone:"Plan sized to your portions",cust:"Your own items",addph:"Add an item…",lk:"Favorite ingredients",av:"I don’t eat",clr:"Clear fridge",brk:"Breakfast",pers:"Person",who:"Who is eating?",swt:"What do you like?",swh:"Swipe right ♥ on meals you would eat and left ✕ on those you would not. I will suggest accordingly.",swgo:"Start swiping",rated:"rated",left:"left",alld:"You have seen them all!",rs:"Start over",done:"Done",shop:"Where do you shop, and how much?",store:"Supermarket",budw:"Weekly budget (€)",est:"Prices are approximate: chicken, beef, pork and olive oil follow recent press reports, the rest are my own estimates. For exact prices per chain, check PosoKanei.",pk:"Compare prices on PosoKanei",week:"per week",bud:"Budget",addp:"Add a person",del:"Delete profile",sure:"Delete everything?",surep:"Your profile, preferences, fridge and plan will be lost and you will start from scratch.",yes:"Yes, delete",no:"Cancel"}};
+logDate:"",
+foodLog:{},g:false,d:false,pp:[{n:"",sex:"m",age:30,w:70,h:170,goal:"keep"}],sw:{},stores:[],sd:"",pk:{},bud:0,fr:{},cf:[],lk:{},av:{},qd:{},plan:[],ck:{},step:0,done:false},tab="plan",open=null,dk=[],di=0,cdel=false;
+const DEF=JSON.stringify(S);if(!S.foodLog) S.foodLog={};
+if(!S.logDate) S.logDate=new Date().toISOString().slice(0,10);try{Object.assign(S,JSON.parse(localStorage.getItem("mp2")||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem("mp2",JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id),t=k=>T[S.lang][k],L=a=>a[S.lang==="el"?0:1],byId=id=>R.find(r=>r.id===id);
 const kt=p=>Math.round((10*p.w+6.25*p.h-5*p.age+(p.sex==="m"?5:-161))*1.4*({lose:.8,keep:1,pro:1.05}[p.goal])),np=()=>S.pp.length,ktAvg=()=>Math.round(S.pp.reduce((a,p)=>a+kt(p),0)/np()),gl=()=>S.pp[0].goal;
@@ -170,11 +192,180 @@ function vPrep(){const c={};S.plan.forEach(id=>{if(id)c[id]=(c[id]||0)+1});const
 let h=`<div class="row"><h1>${t("prep")}</h1><button class="btn" onclick="exportIcs()">📆 .ics</button></div><p class="mut">${t("tip")}</p><div class="card"><b>${B("Σειρά εργασίας","Work order")}</b><ol>${rs.map(r=>`<li>${L(r.n)} · ${r.t} ${t("min")} (×${c[r.id]})</li>`).join("")}</ol><small>${B(`Με τη σειρά: ~${sum} λεπτά. Αν τρέχουν παράλληλα (φούρνος και μάτια): ~${rs.length?rs[0].t+30:0} λεπτά.`,`One by one: ~${sum} min. In parallel (oven and hob): ~${rs.length?rs[0].t+30:0} min.`)}</small></div>`;
 rs.forEach(r=>{const n=c[r.id];h+=`<div class="card"><b>${L(r.n)}</b><div style="margin:6px 0"><span class="badge g">${n*np()} ${t("por")}</span><span class="badge">${r.t} ${t("min")}</span></div><h2>${B("1. Προετοιμασία","1. Prep")}</h2>${chkL(r.id+"m",mise(r,n))}<h2>${B("2. Μαγείρεμα","2. Cook")}</h2>${chkL(r.id+"c",stp2(r))}<h2>${B("3. Φύλαξη","3. Storage")}</h2><ul>${keepT(r,n).map(x=>`<li>${x}</li>`).join("")}</ul></div>`});return h}
 const vMe=()=>`<h1>${t("me")}</h1><h2>${t("lang")}</h2>${seg([["el","Ελληνικά"],["en","English"]],S.lang,"lang")}<h2>${t("diet")}</h2>${cDiet()}<h2>${t("who")}</h2>${cPeople()}<h2>${t("ml")}</h2>${seg([[1,"1"],[2,"2"],[3,"3"]],S.meals,"meals")}${cShop()}<h2>${t("swt")}</h2>${cSwI()}<button class="btn big" onclick="regen()">${t("save")}</button>${cdel?`<div class="card"><b>${t("sure")}</b><p class="mut">${t("surep")}</p><div class="row"><button class="btn" style="background:#d64545;color:#fff" onclick="delAll()">${t("yes")}</button><button class="btn ghost" onclick="noDel()">${t("no")}</button></div></div>`:`<button class="btn ghost big" style="color:#d64545" onclick="askDel()">🗑 ${t("del")}</button>`}`;
-function vModal(){const r=byId(open),q=fac(r);return`<div class="ov" onclick="open=null;render()"><div class="sh" onclick="event.stopPropagation()"><div class="row"><h1>${L(r.n)}</h1><button class="btn" onclick="open=null;render()">${t("close")}</button></div><p><span class="badge">${r.t} ${t("min")}</span><span class="badge">${Math.round(r.k*q)} kcal</span><span class="badge">${Math.round(r.p*q)} g ${t("pr")}</span></p><h2>${t("ing")}</h2><ul>${r.i.map(([k,v])=>`<li>${S.fr[k]&&k!=="oil"?"🧊 ":""}${L(I[k])}: ${fmt(k,v*q*np())}</li>`).join("")}</ul><h2>${t("st")}</h2><ol>${r.s.map(s=>`<li>${s.split("|")[S.lang==="el"?0:1]}</li>`).join("")}</ol></div></div>`}
+function closeRecipe(){
+    open=null;
+    render();
+}
+function vModal(){const r=byId(open),q=fac(r);return`<div class="ov" onclick="closeRecipe()"><div class="sh" onclick="event.stopPropagation()"><div class="row"><h1>${L(r.n)}</h1><button class="btn" onclick="closeRecipe()">
+    ${t("close")}
+</button></div><p><span class="badge">${r.t} ${t("min")}</span><span class="badge">${Math.round(r.k*q)} kcal</span><span class="badge">${Math.round(r.p*q)} g ${t("pr")}</span></p><h2>${t("ing")}</h2><ul>${r.i.map(([k,v])=>`<li>${S.fr[k]&&k!=="oil"?"🧊 ":""}${L(I[k])}: ${fmt(k,v*q*np())}</li>`).join("")}</ul><h2>${t("st")}</h2><ol>${r.s.map(s=>`<li>${s.split("|")[S.lang==="el"?0:1]}</li>`).join("")}</ol></div></div>`}
+<button class="btn big"
+    onclick="addRecipeToLog(${r.id})">
+    ${B("Καταχώριση στο ημερολόγιο","Log this meal")}
+</button>
 function render(){document.documentElement.lang=S.lang;if(!S.done){$("tabs").style.display="none";$("app").innerHTML=vOnb();return}$("tabs").style.display="flex";
-$("app").innerHTML=({plan:vPlan,fri:vFri,gro:vGro,prep:vPrep,me:vMe})[tab]();
-$("tabs").innerHTML=[["plan","📅"],["fri","🧊"],["gro","🛒"],["prep","🍳"],["me","👤"]].map(([k,e])=>`<button class="${tab===k?"on":""}" onclick="go('${k}')"><span>${e}</span>${t(k)}</button>`).join("");
+$("app").innerHTML=({
+    plan:vPlan,
+    calendar:vCalendar,
+    fri:vFri,
+    gro:vGro,
+    prep:vPrep,
+    me:vMe
+})[tab]();
+$("tabs").innerHTML=[
+    ["plan","📅"],
+    ["calendar","📲"],
+    ["fri","🧊"],
+    ["gro","🛒"],
+    ["prep","🍳"],
+    ["me","👤"]
+].map(([k,e])=>`<button class="${tab===k?"on":""}" onclick="go('${k}')"><span>${e}</span>${t(k)}</button>`).join("");
 $("modal").innerHTML=open?vModal():""}
 if(S.done&&(S.plan.length!==7*S.meals||S.plan.some(id=>id&&!pool().find(r=>r.id===id))))gen();
 render();
+function changeLogDate(value){
+    if(!value) return;
+    S.logDate=value;
+    save();
+    render();
+}
+
+function addFoodLog(){
+    const name=$("foodName").value.trim();
+    const kcal=Math.round(Number($("foodKcal").value));
+
+    if(!name || !Number.isFinite(kcal) || kcal<=0){
+        alert("Συμπλήρωσε όνομα φαγητού και έγκυρες θερμίδες.");
+        return;
+    }
+
+    if(!S.foodLog[S.logDate]){
+        S.foodLog[S.logDate]=[];
+    }
+
+    S.foodLog[S.logDate].push({
+        name:name,
+        kcal:kcal
+    });
+
+    save();
+    render();
+}
+
+function addRecipeToLog(id){
+    const r=byId(id);
+    if(!r) return;
+
+    if(!S.foodLog[S.logDate]){
+        S.foodLog[S.logDate]=[];
+    }
+
+    S.foodLog[S.logDate].push({
+        name:L(r.n),
+        kcal:Math.round(r.k*fac(r))
+    });
+
+    save();
+    open=null;
+    tab="calendar";
+    render();
+    scrollTo(0,0);
+}
+
+function removeFoodLog(index){
+    const entries=S.foodLog[S.logDate]||[];
+
+    entries.splice(index,1);
+
+    save();
+    render();
+}
+function vCalendar(){
+
+    const date=S.logDate;
+    const entries=S.foodLog[date]||[];
+
+    const total=entries.reduce(
+        (sum,item)=>sum+(Number(item.kcal)||0),0
+    );
+
+    return `
+        <h1>${B("Ημερολόγιο διατροφής","Food Calendar")}</h1>
+
+        <div class="card">
+            <label>
+                ${B("Επιλογή ημερομηνίας","Select date")}
+            </label>
+
+            <input
+                type="date"
+                value="${date}"
+                onchange="changeLogDate(this.value)"
+                style="width:100%;box-sizing:border-box;
+                font:inherit;padding:12px;margin-top:8px;
+                border-radius:12px;border:1px solid var(--bd);
+                background:var(--card);color:var(--tx)"
+            >
+        </div>
+
+        <div class="card hero">
+            <small>${B("Σύνολο θερμίδων ημέρας","Daily calories")}</small>
+            <br>
+            <b>${total}</b> kcal
+            <br>
+            <small>${entries.length} ${B("καταχωρίσεις","entries")}</small>
+        </div>
+
+        <div class="card">
+            <h2>${B("Προσθήκη φαγητού","Add food")}</h2>
+
+            <label>${B("Όνομα φαγητού","Food name")}</label>
+            <input
+                id="foodName"
+                type="text"
+                placeholder="${B("π.χ. Τοστ","e.g. Toast")}"
+                style="width:100%;box-sizing:border-box;
+                padding:12px;margin:6px 0 12px;
+                border-radius:12px;border:1px solid var(--bd);
+                background:var(--bg);color:var(--tx)"
+            >
+
+            <label>${B("Θερμίδες","Calories")}</label>
+            <input
+                id="foodKcal"
+                type="number"
+                min="1"
+                placeholder="π.χ. 250"
+                style="width:100%;box-sizing:border-box;
+                padding:12px;margin:6px 0;
+                border-radius:12px;border:1px solid var(--bd);
+                background:var(--bg);color:var(--tx)"
+            >
+
+            <button class="btn big" onclick="addFoodLog()">
+                + ${B("Προσθήκη","Add")}
+            </button>
+        </div>
+
+        <h2>${B("Τι έφαγες σήμερα;","Today's food")}</h2>
+
+        ${entries.length===0
+            ? `<p class="mut">${B("Δεν υπάρχουν καταχωρίσεις για αυτή την ημέρα.","No food logged for this day.")}</p>`
+            : entries.map((item,i)=>`
+                <div class="card row">
+                    <div style="flex:1">
+                        <b>${esc(item.name)}</b>
+                        <br>
+                        <span class="badge">${item.kcal} kcal</span>
+                    </div>
+
+                    <button class="ic sm"
+                        onclick="removeFoodLog(${i})">
+                        ✕
+                    </button>
+                </div>
+            `).join("")
+        }
+    `;
+}
 </script></body></html>
