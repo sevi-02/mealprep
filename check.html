@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Έλεγχος Meal Prep</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;padding:20px;max-width:680px;margin:auto}pre{background:#f1f1f1;padding:14px;border-radius:10px;white-space:pre-wrap}button{font:inherit;padding:10px 14px;margin:6px 6px 0 0}</style></head>
+<body><h1>Έλεγχος αρχείων</h1>
+<p>Στείλε μου ένα screenshot αυτής της σελίδας.</p>
+<pre id="o">Έλεγχος…</pre>
+<button onclick="reset()">Καθαρισμός cache και service worker</button>
+<script>
+const o=document.getElementById("o");
+const files=["index.html","css/style.css","js/app.js","data/recipes.json","data/ingredients.json","data/translations.json","manifest.json","service-worker.js","icon.png"];
+const add=s=>o.textContent+=s+"\n";
+window.addEventListener("error",e=>add("Σφάλμα JS: "+e.message));
+async function reset(){try{for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister();for(const k of await caches.keys())await caches.delete(k);add("Καθαρίστηκε. Φόρτωσε ξανά την εφαρμογή.")}catch(e){add("Αποτυχία: "+e)}}
+(async()=>{o.textContent="";add("Διεύθυνση: "+location.href+"\n");
+for(const f of files){try{const r=await fetch(f+"?t="+Date.now(),{cache:"no-store"});let n="";if(r.ok&&!f.endsWith(".png"))n=" ("+(await r.text()).length+" χαρακτήρες)";add((r.ok?"OK      ":"ΛΕΙΠΕΙ  ")+r.status+"  "+f+n)}catch(e){add("ΣΦΑΛΜΑ  "+f+"  "+e)}}
+try{const t=await(await fetch("js/app.js?t="+Date.now())).text();new Function(t);add("\napp.js: η σύνταξη είναι σωστή")}catch(e){add("\napp.js ΣΦΑΛΜΑ: "+e)}
+try{for(const f of files.filter(x=>x.startsWith("data/")))JSON.parse(await(await fetch(f+"?t="+Date.now())).text());add("JSON αρχεία: σωστά")}catch(e){add("JSON ΣΦΑΛΜΑ: "+e)}
+try{add("Service workers: "+(await navigator.serviceWorker.getRegistrations()).length)}catch(e){}})();
+</script></body></html>
