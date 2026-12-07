@@ -314,6 +314,153 @@
    "aisle": "pantry",
    "unit": "g",
    "price": 0.0025
+  },
+  "greenbeans": {
+   "el": "Φασολάκια",
+   "en": "Green beans",
+   "aisle": "produce",
+   "unit": "g",
+   "price": 0.004
+  },
+  "okra": {
+   "el": "Μπάμιες",
+   "en": "Okra",
+   "aisle": "produce",
+   "unit": "g",
+   "price": 0.006
+  },
+  "leek": {
+   "el": "Πράσο",
+   "en": "Leek",
+   "aisle": "produce",
+   "unit": "g",
+   "price": 0.003
+  },
+  "cabbage": {
+   "el": "Λάχανο",
+   "en": "Cabbage",
+   "aisle": "produce",
+   "unit": "g",
+   "price": 0.0015
+  },
+  "cauliflower": {
+   "el": "Κουνουπίδι",
+   "en": "Cauliflower",
+   "aisle": "produce",
+   "unit": "g",
+   "price": 0.003
+  },
+  "sweetpotato": {
+   "el": "Γλυκοπατάτα",
+   "en": "Sweet potato",
+   "aisle": "produce",
+   "unit": "g",
+   "price": 0.002
+  },
+  "corn": {
+   "el": "Καλαμπόκι (κονσέρβα)",
+   "en": "Sweetcorn (canned)",
+   "aisle": "pantry",
+   "unit": "g",
+   "price": 0.003
+  },
+  "olives": {
+   "el": "Ελιές",
+   "en": "Olives",
+   "aisle": "pantry",
+   "unit": "g",
+   "price": 0.008
+  },
+  "parsley": {
+   "el": "Μαϊντανός",
+   "en": "Parsley",
+   "aisle": "produce",
+   "unit": "g",
+   "price": 0.015
+  },
+  "dill": {
+   "el": "Άνηθος",
+   "en": "Dill",
+   "aisle": "produce",
+   "unit": "g",
+   "price": 0.02
+  },
+  "oregano": {
+   "el": "Ρίγανη",
+   "en": "Oregano",
+   "aisle": "pantry",
+   "unit": "g",
+   "price": 0.02
+  },
+  "hake": {
+   "el": "Ψάρι λευκό (ντόρι, μπακαλιάρος)",
+   "en": "White fish (hake, cod)",
+   "aisle": "meat",
+   "unit": "g",
+   "price": 0.012
+  },
+  "lamb": {
+   "el": "Αρνί",
+   "en": "Lamb",
+   "aisle": "meat",
+   "unit": "g",
+   "price": 0.016
+  },
+  "halloumi": {
+   "el": "Χαλούμι",
+   "en": "Halloumi",
+   "aisle": "dairy",
+   "unit": "g",
+   "price": 0.013
+  },
+  "fava": {
+   "el": "Φάβα",
+   "en": "Yellow split peas (fava)",
+   "aisle": "pantry",
+   "unit": "g",
+   "price": 0.005
+  },
+  "orzo": {
+   "el": "Κριθαράκι",
+   "en": "Orzo",
+   "aisle": "pantry",
+   "unit": "g",
+   "price": 0.0022
+  },
+  "couscous": {
+   "el": "Κους κους",
+   "en": "Couscous",
+   "aisle": "pantry",
+   "unit": "g",
+   "price": 0.004
+  },
+  "honey": {
+   "el": "Μέλι",
+   "en": "Honey",
+   "aisle": "pantry",
+   "unit": "g",
+   "price": 0.012
+  },
+  "flour": {
+   "el": "Αλεύρι",
+   "en": "Flour",
+   "aisle": "pantry",
+   "unit": "g",
+   "price": 0.0015
+  },
+  "berries": {
+   "el": "Μούρα (κατεψυγμένα)",
+   "en": "Berries (frozen)",
+   "aisle": "produce",
+   "unit": "g",
+   "price": 0.01
+  },
+  "mizithra": {
+   "el": "Μυζήθρα",
+   "en": "Mizithra cheese",
+   "aisle": "dairy",
+   "unit": "g",
+   "price": 0.009
   }
  }
 }
