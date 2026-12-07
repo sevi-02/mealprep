@@ -100,7 +100,8 @@
   "sure": "Να διαγραφούν όλα;",
   "surep": "Θα χαθούν προφίλ, προτιμήσεις, ψυγείο και πλάνο, και θα ξεκινήσεις από την αρχή.",
   "yes": "Ναι, διαγραφή",
-  "no": "Άκυρο"
+  "no": "Άκυρο",
+  "day": "Ημέρα"
  },
  "en": {
   "plan": "Plan",
@@ -203,6 +204,7 @@
   "sure": "Delete everything?",
   "surep": "Your profile, preferences, fridge and plan will be lost and you will start from scratch.",
   "yes": "Yes, delete",
-  "no": "Cancel"
+  "no": "Cancel",
+  "day": "Diary"
  }
 }
