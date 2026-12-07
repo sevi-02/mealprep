@@ -1,0 +1,319 @@
+{
+ "aisles": [
+  "produce",
+  "meat",
+  "dairy",
+  "pantry"
+ ],
+ "unit_note": "price = estimated EUR per g, ml or piece",
+ "items": {
+  "lentil": {
+   "el": "Φακές",
+   "en": "Lentils",
+   "aisle": "pantry",
+   "unit": "g",
+   "price": 0.0035
+  },
+  "onion": {
+   "el": "Κρεμμύδι",
+   "en": "Onion",
+   "aisle": "produce",
+   "unit": "pcs",
+   "price": 0.18
+  },
+  "carrot": {
+   "el": "Καρότο",
+   "en": "Carrot",
+   "aisle": "produce",
+   "unit": "pcs",
+   "price": 0.12
+  },
+  "garlic": {
+   "el": "Σκόρδο (σκελίδα)",
+   "en": "Garlic (clove)",
+   "aisle": "produce",
+   "unit": "pcs",
+   "price": 0.05
+  },
+  "oil": {
+   "el": "Ελαιόλαδο",
+   "en": "Olive oil",
+   "aisle": "pantry",
+   "unit": "ml",
+   "price": 0.0088
+  },
+  "chicken": {
+   "el": "Στήθος κοτόπουλο",
+   "en": "Chicken breast",
+   "aisle": "meat",
+   "unit": "g",
+   "price": 0.0065
+  },
+  "rice": {
+   "el": "Ρύζι",
+   "en": "Rice",
+   "aisle": "pantry",
+   "unit": "g",
+   "price": 0.0025
+  },
+  "pepper": {
+   "el": "Πιπεριά",
+   "en": "Bell pepper",
+   "aisle": "produce",
+   "unit": "pcs",
+   "price": 0.6
+  },
+  "chickpea": {
+   "el": "Ρεβίθια (κονσέρβα)",
+   "en": "Chickpeas (canned)",
+   "aisle": "pantry",
+   "unit": "g",
+   "price": 0.0033
+  },
+  "potato": {
+   "el": "Πατάτες",
+   "en": "Potatoes",
+   "aisle": "produce",
+   "unit": "g",
+   "price": 0.0012
+  },
+  "lemon": {
+   "el": "Λεμόνι",
+   "en": "Lemon",
+   "aisle": "produce",
+   "unit": "pcs",
+   "price": 0.3
+  },
+  "spinach": {
+   "el": "Σπανάκι",
+   "en": "Spinach",
+   "aisle": "produce",
+   "unit": "g",
+   "price": 0.006
+  },
+  "pasta": {
+   "el": "Ζυμαρικά",
+   "en": "Pasta",
+   "aisle": "pantry",
+   "unit": "g",
+   "price": 0.0022
+  },
+  "zucchini": {
+   "el": "Κολοκυθάκια",
+   "en": "Zucchini",
+   "aisle": "produce",
+   "unit": "pcs",
+   "price": 0.5
+  },
+  "feta": {
+   "el": "Φέτα",
+   "en": "Feta",
+   "aisle": "dairy",
+   "unit": "g",
+   "price": 0.011
+  },
+  "tomato": {
+   "el": "Ντομάτα",
+   "en": "Tomato",
+   "aisle": "produce",
+   "unit": "pcs",
+   "price": 0.45
+  },
+  "cucumber": {
+   "el": "Αγγούρι",
+   "en": "Cucumber",
+   "aisle": "produce",
+   "unit": "pcs",
+   "price": 0.4
+  },
+  "egg": {
+   "el": "Αυγά",
+   "en": "Eggs",
+   "aisle": "dairy",
+   "unit": "pcs",
+   "price": 0.4
+  },
+  "salmon": {
+   "el": "Σολομός",
+   "en": "Salmon",
+   "aisle": "meat",
+   "unit": "g",
+   "price": 0.02
+  },
+  "beans": {
+   "el": "Γίγαντες (κονσέρβα)",
+   "en": "Butter beans (canned)",
+   "aisle": "pantry",
+   "unit": "g",
+   "price": 0.0035
+  },
+  "eggplant": {
+   "el": "Μελιτζάνα",
+   "en": "Eggplant",
+   "aisle": "produce",
+   "unit": "pcs",
+   "price": 0.8
+  },
+  "mince": {
+   "el": "Κιμάς",
+   "en": "Minced meat",
+   "aisle": "meat",
+   "unit": "g",
+   "price": 0.009
+  },
+  "broccoli": {
+   "el": "Μπρόκολο",
+   "en": "Broccoli",
+   "aisle": "produce",
+   "unit": "g",
+   "price": 0.004
+  },
+  "mushroom": {
+   "el": "Μανιτάρια",
+   "en": "Mushrooms",
+   "aisle": "produce",
+   "unit": "g",
+   "price": 0.007
+  },
+  "avocado": {
+   "el": "Αβοκάντο",
+   "en": "Avocado",
+   "aisle": "produce",
+   "unit": "pcs",
+   "price": 1.2
+  },
+  "banana": {
+   "el": "Μπανάνα",
+   "en": "Banana",
+   "aisle": "produce",
+   "unit": "pcs",
+   "price": 0.35
+  },
+  "apple": {
+   "el": "Μήλο",
+   "en": "Apple",
+   "aisle": "produce",
+   "unit": "pcs",
+   "price": 0.4
+  },
+  "peas": {
+   "el": "Αρακάς",
+   "en": "Peas",
+   "aisle": "produce",
+   "unit": "g",
+   "price": 0.004
+  },
+  "tuna": {
+   "el": "Τόνος (κονσέρβα)",
+   "en": "Tuna (canned)",
+   "aisle": "meat",
+   "unit": "g",
+   "price": 0.0156
+  },
+  "shrimp": {
+   "el": "Γαρίδες",
+   "en": "Shrimp",
+   "aisle": "meat",
+   "unit": "g",
+   "price": 0.018
+  },
+  "turkey": {
+   "el": "Γαλοπούλα",
+   "en": "Turkey",
+   "aisle": "meat",
+   "unit": "g",
+   "price": 0.009
+  },
+  "beef": {
+   "el": "Μοσχάρι",
+   "en": "Beef",
+   "aisle": "meat",
+   "unit": "g",
+   "price": 0.0174
+  },
+  "pork": {
+   "el": "Χοιρινό",
+   "en": "Pork",
+   "aisle": "meat",
+   "unit": "g",
+   "price": 0.007
+  },
+  "yogurt": {
+   "el": "Γιαούρτι",
+   "en": "Yogurt",
+   "aisle": "dairy",
+   "unit": "g",
+   "price": 0.0035
+  },
+  "milk": {
+   "el": "Γάλα",
+   "en": "Milk",
+   "aisle": "dairy",
+   "unit": "ml",
+   "price": 0.0017
+  },
+  "cheese": {
+   "el": "Κασέρι",
+   "en": "Kasseri cheese",
+   "aisle": "dairy",
+   "unit": "g",
+   "price": 0.012
+  },
+  "bread": {
+   "el": "Ψωμί",
+   "en": "Bread",
+   "aisle": "pantry",
+   "unit": "g",
+   "price": 0.003
+  },
+  "oats": {
+   "el": "Βρώμη",
+   "en": "Oats",
+   "aisle": "pantry",
+   "unit": "g",
+   "price": 0.003
+  },
+  "quinoa": {
+   "el": "Κινόα",
+   "en": "Quinoa",
+   "aisle": "pantry",
+   "unit": "g",
+   "price": 0.009
+  },
+  "bulgur": {
+   "el": "Πλιγούρι",
+   "en": "Bulgur",
+   "aisle": "pantry",
+   "unit": "g",
+   "price": 0.0025
+  },
+  "tofu": {
+   "el": "Τόφου",
+   "en": "Tofu",
+   "aisle": "pantry",
+   "unit": "g",
+   "price": 0.008
+  },
+  "nuts": {
+   "el": "Ξηροί καρποί",
+   "en": "Nuts",
+   "aisle": "pantry",
+   "unit": "g",
+   "price": 0.014
+  },
+  "hummus": {
+   "el": "Χούμους",
+   "en": "Hummus",
+   "aisle": "pantry",
+   "unit": "g",
+   "price": 0.006
+  },
+  "tsauce": {
+   "el": "Σάλτσα ντομάτας",
+   "en": "Tomato sauce",
+   "aisle": "pantry",
+   "unit": "g",
+   "price": 0.0025
+  }
+ }
+}
