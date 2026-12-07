@@ -1,5 +1,5 @@
 // Αυξάνεις τον αριθμό (v1 -> v2) κάθε φορά που ανεβάζεις νέα έκδοση, για να ανανεωθεί η cache.
-const CACHE = "mealprep-v2";
+const CACHE = "mealprep-v3";
 const ASSETS = [
   "./",
   "index.html",
