@@ -15,9 +15,9 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div id="app"></div>
+<div id="app"><p style="font-family:sans-serif;padding:24px">Φόρτωση… / Loading…</p></div>
 <nav id="tabs"></nav>
 <div id="modal"></div>
-<script src="js/app.js"></script>
+<script src="js/app.js" onerror="document.getElementById('app').innerHTML='<p style=&quot;font-family:sans-serif;padding:24px&quot;>Δεν βρέθηκε το αρχείο js/app.js στο GitHub. Έλεγξε ότι ανέβηκαν οι φάκελοι css, js και data.<br><br>The file js/app.js was not found on GitHub. Check that the css, js and data folders were uploaded.</p>'"></script>
 </body>
 </html>
