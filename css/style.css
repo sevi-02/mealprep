@@ -34,8 +34,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 #tabs button{flex:1;background:none;border:0;padding:6px 0;font-size:11px;color:var(--mut);border-radius:20px}
 #tabs button.on{color:var(--ac);font-weight:700;background:var(--bg)}
 #tabs span{display:block;font-size:20px}
-.ov{position:fixed;inset:0;background:#0007;display:flex;align-items:flex-end;justify-content:center}
-.sh{background:var(--bg);width:100%;max-width:560px;max-height:86%;overflow:auto;border-radius:26px 26px 0 0;padding:18px;box-sizing:border-box}
+.ov{position:fixed;inset:0;background:#0007;display:flex;align-items:center;justify-content:center;z-index:50}
+.sh{background:var(--bg);width:92%;max-width:520px;max-height:82%;overflow:auto;border-radius:26px;padding:18px;box-sizing:border-box;box-shadow:0 12px 40px rgba(0,0,0,.3)}
 label.it{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--bd)}
 label.it input{width:22px;height:22px;accent-color:var(--ac)}
 .done{text-decoration:line-through;opacity:.45}
