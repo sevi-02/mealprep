@@ -1,5 +1,5 @@
 // Αυξάνεις τον αριθμό (v1 -> v2) κάθε φορά που ανεβάζεις νέα έκδοση, για να ανανεωθεί η cache.
-const CACHE = "mealprep-v3";
+const CACHE = "mealprep-v5";
 const ASSETS = [
   "./",
   "index.html",
@@ -25,20 +25,16 @@ self.addEventListener("activate", e => {
   );
 });
 
-// Απαντά από την cache (offline) και ανανεώνει σιωπηλά από το δίκτυο όταν υπάρχει σύνδεση.
+// Προτεραιότητα στο δίκτυο: όταν υπάρχει σύνδεση παίρνει πάντα τη νεότερη έκδοση, αλλιώς χρησιμοποιεί την cache (offline).
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
-  const sameOrigin = new URL(e.request.url).origin === location.origin;
-  if (!sameOrigin) return;
+  if (new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(
-    caches.match(e.request).then(hit => {
-      const net = fetch(e.request)
-        .then(res => {
-          if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
-          return res;
-        })
-        .catch(() => hit);
-      return hit || net;
-    })
+    fetch(e.request, { cache: "no-cache" })
+      .then(res => {
+        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
+        return res;
+      })
+      .catch(() => caches.match(e.request))
   );
 });
